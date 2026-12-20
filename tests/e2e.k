@@ -11,5 +11,11 @@ fn main() {
     let e = game_localization::load_table("", 42, 1);
     assert(!e.ok && e.rc == 1);
     assert(game_localization::localization_diagnostic(e.rc) == "invalid_locale_tag");
+    assert(game_localization::localization_diagnostic(0) == "ok");
+    assert(game_localization::localization_diagnostic(1) == "invalid_locale_tag");
+    assert(game_localization::localization_diagnostic(2) == "empty_string_table");
+    assert(game_localization::localization_diagnostic(99) == "unknown_error");
+    let cov_r_1 = game_localization::load_table("zh", 0, 5);
+    assert(!cov_r_1.ok && cov_r_1.rc == 2);
     print("E2E OK");
 }
