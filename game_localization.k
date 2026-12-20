@@ -1,7 +1,7 @@
 namespace game_localization;
 
 import std;
-import .internal.core;
+import .internal.game_localization_core;
 
 struct LocaleTable {
     ok:            bool = false,
@@ -25,13 +25,13 @@ fn load_table(locale: const u8[:], entry_count: i64, sample_count: i64) -> Local
     if entry_count <= 0 || entry_count > 100000 {
         return LocaleTable { ok: false, rc: 2, .. };
     }
-    let supported = core::is_supported_locale(locale);
+    let supported = game_localization_core::is_supported_locale(locale);
     let eff = if supported { locale } else { "en" };
     return LocaleTable {
         ok:            true,
         rc:            0,
         used_fallback: !supported,
         entries:       entry_count,
-        plural_cat:    core::plural_form(eff, sample_count),
+        plural_cat:    game_localization_core::plural_form(eff, sample_count),
     };
 }
