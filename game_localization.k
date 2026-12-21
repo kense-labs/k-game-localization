@@ -11,14 +11,14 @@ struct LocaleTable {
     plural_cat:    i64  = 0,
 }
 
-fn localization_diagnostic(rc: i64) -> const u8[:] {
+inline fn localization_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_locale_tag"; }
     if rc == 2 { return "empty_string_table"; }
     return "unknown_error";
 }
 
-fn load_table(locale: const u8[:], entry_count: i64, sample_count: i64) -> LocaleTable {
+inline fn load_table(locale: const u8[:], entry_count: i64, sample_count: i64) -> LocaleTable {
     if locale.len < 2 || locale.len > 16 {
         return LocaleTable { ok: false, rc: 1, .. };
     }
